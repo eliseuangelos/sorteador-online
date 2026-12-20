@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sorteador Online Grátis – Sorteio de Números, Nomes e Planilhas</title>
+<meta name="description" content="Realize sorteios online de números, nomes e listas de participantes. Importe arquivos CSV, XLS e XLSX, acompanhe o histórico e faça sorteios de forma simples, rápida e transparente.">
+<link rel="canonical" href="__SITE_URL__">
+<meta name="theme-color" content="#0f1b2d">
+<meta property="og:url" content="__SITE_URL__"><meta property="og:site_name" content="Sorteador Online">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Sorteador Online Grátis – Sorteio de Números, Nomes e Planilhas">
+<meta property="og:description" content="Sorteios online de números, nomes e planilhas, com histórico. Tudo roda no seu navegador.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","url":"__SITE_URL__","name":"Sorteador Online","applicationCategory":"UtilitiesApplication","operatingSystem":"Qualquer navegador moderno","inLanguage":"pt-BR","description":"Sorteios online de números, nomes e planilhas CSV, XLS e XLSX, com histórico local.","offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" defer></script>
+</head>
+<body>
+<noscript>Ative o JavaScript para usar o sorteador.</noscript>
+<header id="top" class="open">
+<button id="bar" type="button" aria-expanded="true" aria-controls="cfg"><span id="sum">Configuração do sorteio</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+<div id="cfg"><div><div class="pad">
+<div class="seg" role="group" aria-label="Modalidade"><button type="button" data-t="n">Números</button><button type="button" data-t="t">Nomes</button><button type="button" data-t="f">Arquivo</button></div>
+<div id="pn" class="row"><label>Número inicial<input id="ia" type="number" step="1" value="1"></label><label>Número final<input id="ib" type="number" step="1" value="100"></label></div>
+<label id="pt">Participantes (separados por vírgula ou um por linha)<textarea id="tx" autocomplete="off" spellcheck="false"></textarea></label>
+<div id="pf" class="g" hidden>
+<label class="btn" id="dz">Selecionar arquivo ou arrastar aqui (CSV, XLS, XLSX)<input class="sr" id="fi" type="file" accept=".csv,.xls,.xlsx"></label>
+<p class="note" id="fn"></p><p class="note err" id="fe" role="alert"></p>
+<div id="fo" class="g" hidden>
+<div class="row"><label id="shw">Planilha<select id="sh"></select></label><label id="dlw">Delimitador do CSV<select id="dl"><option value="a">Automático</option><option value=",">Vírgula</option><option value=";">Ponto e vírgula</option><option value="&#9;">Tabulação</option></select></label></div>
+<div class="row"><label>Sortear<select id="fm"><option value="c">Valores de uma coluna</option><option value="l">Linhas inteiras</option></select></label><label id="cow">Coluna<select id="co"></select></label></div>
+<div class="row" id="spw" hidden><label>Unir valores da linha com<select id="sp"><option value=" - ">Hífen ( - )</option><option value=", ">Vírgula ( , )</option><option value=" | ">Barra vertical ( | )</option><option value="; ">Ponto e vírgula ( ; )</option><option value="c">Personalizado</option></select></label><label id="scw">Separador personalizado<input id="sc" type="text" value=" / "></label></div>
+<label class="chk"><input id="hd" type="checkbox">Primeira linha é cabeçalho</label>
+<button class="btn" id="fx" type="button">Remover arquivo</button>
+</div></div>
+<div id="pl" class="g"><p class="note" id="in"></p><label class="chk" id="dw" hidden><input id="rmd" type="checkbox"><span id="dt"></span></label><ul id="pv" aria-label="Prévia"></ul></div>
+<div class="row"><label>Ganhadores<input id="ik" type="number" min="1" max="1000" step="1" value="1"></label><label class="chk"><input id="ir" type="checkbox">Permitir repetição</label></div>
+<p class="note">Sem repetição, quem já foi sorteado sai da lista até você reiniciá-la em Lista.</p>
+<div class="tb"><label class="btn">Logomarca (opcional)<input class="sr" id="lg" type="file" accept="image/png,image/jpeg,image/webp"></label><button class="btn" id="lgx" type="button" hidden>Remover logomarca</button></div>
+<p class="note" id="msg" role="status"></p>
+<button id="ok" class="btn pri" type="button">Confirmar configuração</button>
+</div></div></div>
+</header>
+<main>
+<section id="stage" aria-label="Sorteio">
+<img id="logo" alt="Logomarca" hidden>
+<div id="res" role="status" aria-live="polite" data-s="o"></div>
+<button id="go" type="button" disabled>SORTEAR</button>
+</section>
+<article id="seo">
+<h1>Sorteador Online Gratuito</h1>
+<p>Uma ferramenta prática para realizar sorteios de números, nomes e listas de participantes. Personalize suas opções, importe planilhas e acompanhe os resultados em uma interface simples, rápida e transparente.</p>
+<section id="how"><h2>Como usar o sorteador</h2>
+<h3>Como fazer um sorteio online</h3><p>Abra a configuração no topo, escolha Números, Nomes ou Arquivo, preencha os campos e confirme. Depois clique em SORTEAR: nada é sorteado antes desse clique. Para apresentar, use Tela cheia.</p>
+<h3>Como sortear nomes</h3><p>Cole os participantes separados por vírgula ou um por linha. Espaços extras e linhas vazias são ignorados, e nomes duplicados são sinalizados para você manter ou remover.</p>
+<h3>Como sortear números entre dois valores</h3><p>Informe o número inicial e o final (ambos participam), a quantidade de ganhadores e se os números podem se repetir. Exemplo: de 1 a 500, três ganhadores distintos.</p>
+<h3>Como importar planilhas para sorteio</h3><p>Escolha um arquivo CSV, XLS ou XLSX de até 5 MB. Selecione a planilha (ou o delimitador, no CSV) e sorteie os valores de uma coluna ou linhas inteiras, unidas pelo separador que preferir. Confira a prévia e confirme.</p>
+<h3>Como sortear múltiplos ganhadores</h3><p>Defina a quantidade em Ganhadores. Um único clique em SORTEAR escolhe todos de uma vez.</p>
+<h3>Como evitar ganhadores repetidos</h3><p>Com a repetição desativada, quem já foi sorteado sai da lista nos sorteios seguintes. Em Lista, Reiniciar lista devolve todos à disputa. Com a repetição ativada, todos continuam elegíveis.</p>
+<h3>Como consultar resultados anteriores</h3><p>Em Histórico ficam resultado, data, horário, modalidade, participantes, ganhadores e regra de repetição. É possível exportar em CSV, imprimir ou salvar em PDF e limpar.</p>
+<h3>Como funciona a privacidade</h3><p>Listas, planilhas, logomarca e resultados são processados no seu navegador e não são enviados a servidores. Histórico e logomarca ficam salvos apenas neste navegador e dispositivo.</p>
+</section>
+<section id="tr"><h2>Transparência</h2><ol>
+<li><b>Como funciona.</b> O resultado é calculado apenas quando você clica em SORTEAR. A animação só exibe um resultado já definido.</li>
+<li><b>Números aleatórios.</b> Usamos crypto.getRandomValues(), o gerador criptográfico do navegador, com rejection sampling para evitar viés de módulo.</li>
+<li><b>Seleção.</b> Cada item tem a mesma chance. Sem repetição, aplicamos Fisher-Yates parcial sobre os itens elegíveis; com repetição, cada ganhador é um sorteio independente.</li>
+<li><b>Repetição.</b> Sem repetição, o item sorteado fica marcado e não participa dos próximos sorteios até a lista ser reiniciada.</li>
+<li><b>Arquivos.</b> Planilhas são lidas localmente com a biblioteca SheetJS e exibidas sempre como texto, nunca como HTML.</li>
+<li><b>Histórico.</b> Fica no armazenamento deste navegador (localStorage) e a logomarca em IndexedDB. Não sincroniza entre dispositivos e pode ser apagado.</li>
+<li><b>Privacidade.</b> Sem login nem cadastro, e a lista de participantes não é enviada a servidores. A página carrega a fonte Inter (Google Fonts) e a biblioteca SheetJS de CDNs públicas.</li>
+<li><b>Limitações.</b> Isto não é uma auditoria nem um certificado de sorteio: não há verificação pública independente do resultado. Para sorteios com exigências legais, consulte a regulamentação aplicável.</li>
+</ol></section>
+<section id="faq"><h2>Perguntas frequentes</h2>
+<details><summary>O sorteador é gratuito?</summary><p>Sim, sem cadastro e sem login.</p></details>
+<details><summary>Meus dados são enviados para algum servidor?</summary><p>Não. Listas, planilhas e resultados são processados no navegador.</p></details>
+<details><summary>O sorteio é realmente aleatório?</summary><p>A seleção usa o gerador criptográfico do navegador, mas isso não substitui uma auditoria independente.</p></details>
+<details><summary>Quais arquivos posso importar?</summary><p>CSV, XLS e XLSX de até 5 MB.</p></details>
+<details><summary>Posso sortear mais de um ganhador?</summary><p>Sim, até 1.000 por sorteio, com ou sem repetição.</p></details>
+</section>
+</article>
+</main>
+<nav id="nav" aria-label="Navegação">
+<button type="button" data-p="h"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Histórico</button>
+<button type="button" data-p="tut"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg>Tutorial</button>
+<button type="button" data-p="l"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>Lista</button>
+<button type="button" id="bf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tela cheia</button>
+</nav>
+<dialog id="pnl" aria-labelledby="pth"><div class="dh"><h2 id="pth"></h2><button class="btn" id="cl" type="button">Fechar</button></div><div id="pb"></div></dialog>
+<div id="tt" role="status"></div>
+<script src="assets/app.js" defer></script>
+</body>
+</html>
