@@ -1,0 +1,50 @@
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Configurar o Pages
+        id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Montar o site
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+          OWNER: ${{ github.repository_owner }}
+          REPO: ${{ github.event.repository.name }}
+        run: |
+          BASE_URL="${BASE_URL:-https://${OWNER}.github.io/${REPO}}"
+          SITE="${BASE_URL%/}/"
+          mkdir _site
+          cp -r index.html assets favicon.svg robots.txt sitemap.xml _site/
+          sed -i "s|__SITE_URL__|${SITE}|g; s|__LASTMOD__|$(date -u +%F)|g" _site/index.html _site/robots.txt _site/sitemap.xml
+
+      - name: Enviar o artefato
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4
